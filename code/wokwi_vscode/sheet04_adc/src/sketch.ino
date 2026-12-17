@@ -54,7 +54,7 @@ void startSamplingTimer()
    TCCR1B = 0;
 
    // TODO (a): Calculate OCR1A = F_CPU / 8 / SAMPLE_RATE_HZ - 1.
-   OCR1A = 0;
+   OCR1A = 0x0C7F; // OCR1A = 3199 with prescaler = 1 gives 5KHz
 
    TCNT1 = 0;
    TIFR1 = _BV(OCF1A);   // Clear any pending compare-match flag.
