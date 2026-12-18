@@ -34,7 +34,7 @@ code/wokwi_vscode/
 | Board | PlatformIO environment | Firmware for Wokwi |
 |-------|------------------------|--------------------|
 | Arduino Uno (`sheet00`–`02`, `sheet03_rpmfilter`, `sheet04_adc`, `*_uno`, `sheet08_unofft`, `sheet09`) | `uno`, platform `atmelavr` | `.pio/build/uno/firmware.hex` |
-| ESP32 DevKit v1 (`sheet03_smoothers`, `sheet03_conv`, `sheet03_rpmoffline`, `sheet04_quant`, `sheet04_angle`, `*_esp32`, `sheet08_knockfft`) | `esp32`, platform pioarduino 55.03.311 (Arduino-ESP32 core 3.3.11) | `.pio/build/esp32/firmware.bin` |
+| ESP32 DevKit v1 (`sheet03_smoothers`, `sheet03_conv`, `sheet03_rpmoffline`, `sheet04_quant`, `sheet04_angle`, `sheet05_recon`, `sheet05_antialias`, `*_esp32`, `sheet08_knockfft`) | `esp32`, platform pioarduino 55.03.311 (Arduino-ESP32 core 3.3.11) | `.pio/build/esp32/firmware.bin` |
 
 The ESP32 sketches use the core-3 API (`ledcAttach`, ...), which the official PlatformIO
 `espressif32` platform does not provide yet; therefore `platformio.ini` uses the community
@@ -113,7 +113,9 @@ The logic analyzer records while the simulation runs. When you **stop** the simu
 (close the simulator tab or `F1` → **Wokwi: Stop Simulator**), Wokwi writes `wokwi.vcd` into the project folder
 (path set by `vcdFile` in `wokwi.toml`); in the browser you would download it instead.
 Open it in [Surfer](https://app.surfer-project.org/) (drag and drop the file), GTKWave,
-or the *Surfer* VS Code extension.
+the *Surfer* VS Code extension, or PulseView (*Open* → *Import Value Change Dump data*).
+The channel names in the file come from the `channelNames` attribute of the logic analyzer
+in `diagram.json` (comma-separated, in the order D0..D7), e.g. `D0_sample_clock_pin8` in `sheet04_adc` and `sheet05_alias_uno`.
 Keep the run short (a few seconds of simulated time): the logic analyzer has a limited sample buffer.
 
 Serial data for the JSLinux exercises: copy the lines from the terminal panel into a file,
